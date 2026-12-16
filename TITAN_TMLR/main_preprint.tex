@@ -262,7 +262,7 @@ Evaluating software change-impact retrieval under strict chronological isolation
 Automated change-impact rankers guide developers and coding agents during maintenance and code review. Over-reliance on top-ranked candidates risks missing unindexed runtime or configuration dependencies, while unfiltered co-change lists create review fatigue. Reporting failure modes on cold-start slices and keeping evaluation strictly chronological lowers the risk of deploying overconfident maintenance tools.
 
 \subsubsection*{Reproducibility Statement}
-All scripts, prequential ML baselines, statistical inference pipelines, and raw per-query JSON artifacts reside in \texttt{research/tmlr/} and \texttt{research/results/tmlr\_v1/}, backed by automated unit and temporal-isolation tests in \texttt{tests/test\_tmlr\_research.py}.
+All scripts, prequential ML baselines, statistical inference pipelines, pinned corpus manifests, and summary/provenance JSON outputs are archived in our public reproducibility repository at \url{https://github.com/saranraj1/TITAN-reproducibility-kit}, covering \texttt{research/tmlr/}, \texttt{research/results/tmlr\_v1/}, automated unit and temporal-isolation tests in \texttt{tests/test\_tmlr\_research.py}, and the one-command runner \texttt{reproduce\_all.py}.
 
 \bibliography{references}
 \bibliographystyle{tmlr}

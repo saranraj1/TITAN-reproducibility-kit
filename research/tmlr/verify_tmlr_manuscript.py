@@ -25,7 +25,7 @@ def verify() -> bool:
     # 2. Zero author/institution identifiers outside \\author{...} block
     body_start = tex.find("\\begin{document}")
     body = tex[body_start:] if body_start != -1 else tex
-    for leak in ("Saran Raj", "Chettinad", "saran17102005", "C:\\", "C:/Users"):
+    for leak in ("Saran Raj", "Chettinad", "saran17102005", "saranraj1", "C:\\", "C:/Users"):
         if leak.lower() in body.lower():
             errors.append(f"Double-blind leak in body: {leak}")
 
