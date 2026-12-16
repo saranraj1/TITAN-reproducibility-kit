@@ -1,0 +1,35 @@
+\begin{table}[t]
+\caption{Paired statistical inference across query ($n=1,602$) and repository-macro ($k=12$) levels under Protocol~A. Wilcoxon $p$-values are Holm-Bonferroni adjusted across comparisons within each regime.}
+\label{tab:statistical-effects}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrr}
+\toprule
+\textbf{Regime} & \textbf{Comparison} & \textbf{$\Delta$MRR\textsubscript{q}} & \textbf{95\% Query CI} & \textbf{$p_{\text{Holm}}$} & \textbf{$\Delta$MRR\textsubscript{macro}} & \textbf{$p_{\text{perm},12}$ (Pos.)} \\
+\midrule
+Native & G - A & +0.2423 & $[+0.2228, +0.2615]$ & $3.98 \times 10^{-99}$ & +0.1893 & 0.0010 (11/12) \\
+Native & G - B & +0.0688 & $[+0.0510, +0.0859]$ & $3.83 \times 10^{-21}$ & +0.0910 & 0.0249 (11/12) \\
+Native & G - C & -0.0026 & $[-0.0171, +0.0111]$ & $0.8231$ & -0.0113 & 0.5728 (6/12) \\
+Native & G - C\_nodecay & -0.0184 & $[-0.0283, -0.0086]$ & $0.0090$ & -0.0059 & 0.3174 (4/12) \\
+Native & G - C\_nobulk & +0.0078 & $[-0.0040, +0.0192]$ & $0.0317$ & -0.0110 & 0.6646 (8/12) \\
+Native & G - F & +0.0791 & $[+0.0685, +0.0900]$ & $2.55 \times 10^{-60}$ & +0.1142 & 0.0005 (12/12) \\
+Native & L2\_XGBRanker - G & +0.0539 & $[+0.0381, +0.0699]$ & $1.23 \times 10^{-10}$ & +0.0687 & 0.0117 (10/12) \\
+Native & L1\_LinearLTR - G & -0.0356 & $[-0.0555, -0.0170]$ & $0.0084$ & +0.0132 & 0.5771 (8/12) \\
+Native & L3\_MultiplexPPR - G & -0.0194 & $[-0.0315, -0.0075]$ & $0.0017$ & -0.0147 & 0.3438 (6/12) \\
+Native & L4\_LexicalTFIDF - G & +0.0102 & $[-0.0119, +0.0318]$ & $0.8231$ & +0.0689 & 0.0513 (8/12) \\
+\midrule
+Fixed $\mathcal{C}_{\text{all}}$ & G - A & +0.2422 & $[+0.2228, +0.2616]$ & $2.03 \times 10^{-99}$ & +0.1888 & 0.0010 (11/12) \\
+Fixed $\mathcal{C}_{\text{all}}$ & G - B & +0.0664 & $[+0.0489, +0.0835]$ & $1.33 \times 10^{-20}$ & +0.0848 & 0.0273 (11/12) \\
+Fixed $\mathcal{C}_{\text{all}}$ & G - C & -0.0024 & $[-0.0167, +0.0113]$ & $0.5498$ & -0.0109 & 0.5815 (6/12) \\
+Fixed $\mathcal{C}_{\text{all}}$ & G - C\_nodecay & -0.0184 & $[-0.0283, -0.0086]$ & $0.0090$ & -0.0059 & 0.3174 (4/12) \\
+Fixed $\mathcal{C}_{\text{all}}$ & G - C\_nobulk & +0.0080 & $[-0.0038, +0.0195]$ & $0.0200$ & -0.0107 & 0.6982 (8/12) \\
+Fixed $\mathcal{C}_{\text{all}}$ & G - F & +0.0698 & $[+0.0600, +0.0801]$ & $4.82 \times 10^{-55}$ & +0.0995 & 0.0005 (12/12) \\
+Fixed $\mathcal{C}_{\text{all}}$ & L2\_XGBRanker - G & -0.0089 & $[-0.0273, +0.0096]$ & $0.4121$ & +0.0240 & 0.5293 (6/12) \\
+Fixed $\mathcal{C}_{\text{all}}$ & L1\_LinearLTR - G & -0.0901 & $[-0.1124, -0.0681]$ & $3.23 \times 10^{-16}$ & -0.0282 & 0.5083 (5/12) \\
+Fixed $\mathcal{C}_{\text{all}}$ & L3\_MultiplexPPR - G & -0.0196 & $[-0.0317, -0.0077]$ & $0.0011$ & -0.0148 & 0.3350 (6/12) \\
+Fixed $\mathcal{C}_{\text{all}}$ & L4\_LexicalTFIDF - G & +0.0109 & $[-0.0111, +0.0323]$ & $0.5498$ & +0.0693 & 0.0513 (8/12) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}

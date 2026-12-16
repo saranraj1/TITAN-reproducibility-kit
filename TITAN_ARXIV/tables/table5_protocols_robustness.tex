@@ -1,0 +1,18 @@
+\begin{table}[t]
+\caption{Temporal robustness across Protocols~A--E (MRR across all $12$ repositories). Protocols~B, C, and E include Multiplex PPR and Lexical TF-IDF; Protocol~D evaluates four rolling historical windows ($n=6,241$ queries).}
+\label{tab:protocols-robustness}
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+\textbf{Protocol} & \textbf{Queries} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{C\textsubscript{nodecay}} & \textbf{G} & \textbf{L3 (PPR)} & \textbf{L4 (TF-IDF)} \\
+\midrule
+A (80/20) & 1,602 & 0.2162 & 0.3896 & 0.4610 & 0.4768 & 0.4584 & 0.4390 & 0.4686 \\
+B (70/30) & 2,323 & 0.2254 & 0.3848 & 0.4534 & 0.4613 & 0.4546 & 0.3225 & 0.4747 \\
+C (90/10) & 814 & 0.2232 & 0.4026 & 0.4779 & 0.4868 & 0.4767 & 0.3575 & 0.4934 \\
+D (Rolling) & 6,241 & 0.2307 & 0.3494 & 0.4292 & 0.4289 & 0.4118 & -- & -- \\
+E (2-Year) & 2,928 & 0.1974 & 0.3798 & 0.4323 & 0.4370 & 0.4229 & 0.3004 & 0.4796 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}

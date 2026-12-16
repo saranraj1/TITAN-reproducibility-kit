@@ -1,0 +1,28 @@
+\begin{table}[t]
+\caption{Fixed-candidate controlled evaluation under Protocol~A ($n = 1,602$ queries), isolating pure ranking quality from candidate-generation asymmetry over shared candidate sets $\mathcal{C}_G$ (mean $53.95$ candidates, recall ceiling $0.6067$) and $\mathcal{C}_{\text{all}} = \mathcal{C}_A \cup \mathcal{C}_{B,\text{raw}}$ (mean $811.56$ candidates, recall ceiling $0.9622$).}
+\label{tab:fixed-candidate}
+\begin{center}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Fixed Pool $\mathcal{C}_G(q)$}} & \multicolumn{3}{c}{\textbf{Fixed Pool $\mathcal{C}_{\text{all}}(q)$}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Ranker} & \textbf{MRR} & \textbf{P@1} & \textbf{NDCG@5} & \textbf{MRR} & \textbf{P@1} & \textbf{NDCG@5} \\
+\midrule
+Model A (2-Hop Static) & 0.2325 & 0.0974 & 0.1633 & 0.2165 & 0.0899 & 0.1485 \\
+Model B (Raw Co-Change) & 0.4156 & 0.3171 & 0.2832 & 0.3923 & 0.3015 & 0.2730 \\
+Model F (Decay + Bulk) & 0.4149 & 0.3115 & 0.2941 & 0.3889 & 0.3003 & 0.2807 \\
+\midrule
+Model C (Static + Raw Hist.) & 0.4564 & 0.3396 & 0.3154 & 0.4610 & 0.3439 & 0.3173 \\
+Model C\textsubscript{nobulk} (Static + Decay) & 0.4507 & 0.3402 & 0.3084 & 0.4507 & 0.3439 & 0.3054 \\
+Model C\textsubscript{nodecay} (Static + Bulk) & 0.4768 & 0.3558 & 0.3401 & \textbf{0.4771} & \textbf{0.3558} & 0.3401 \\
+Model G (TITAN Lexicographic) & 0.4584 & 0.3383 & 0.3255 & 0.4587 & 0.3383 & 0.3255 \\
+\midrule
+L1: Linear LTR (Logistic) & 0.4228 & 0.3059 & 0.2962 & 0.3686 & 0.2609 & 0.2565 \\
+L2: XGBoost Ranker (Pairwise) & \textbf{0.5123} & \textbf{0.3976} & \textbf{0.3755} & 0.4498 & 0.3402 & 0.3300 \\
+L3: Multiplex PPR & 0.4354 & 0.3071 & 0.3085 & 0.4391 & 0.3096 & 0.3077 \\
+L4: Lexical TF-IDF & 0.4759 & 0.3502 & 0.3536 & 0.4696 & 0.3402 & \textbf{0.3474} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}

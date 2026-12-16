@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+bench/corpus/
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+

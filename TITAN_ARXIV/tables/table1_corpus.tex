@@ -1,0 +1,27 @@
+\begin{table}[t]
+\caption{Evaluation corpus characteristics under Protocol~A (80/20 chronological split). Unlike the \mbox{11-repository} v1.2.0 preprint, \texttt{prisma} is included ($18$ qualifying test commits, $109$ query instances), yielding $1,602$ total queries across $12$ repositories.}
+\label{tab:corpus}
+\begin{center}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+\textbf{Repository} & \textbf{Language} & \textbf{Commits} & \textbf{Files ($T_{\text{cutoff}}$)} & \textbf{Test Commits} & \textbf{Queries} \\
+\midrule
+\texttt{django} & Python & 300 & 3,038 & 28 & 108 \\
+\texttt{eslint} & JavaScript & 500 & 1,526 & 21 & 72 \\
+\texttt{express} & JavaScript & 1,202 & 152 & 35 & 129 \\
+\texttt{fastapi} & Python & 500 & 1,135 & 10 & 32 \\
+\texttt{flask} & Python & 393 & 83 & 21 & 80 \\
+\texttt{nestjs} & TypeScript & 869 & 1,724 & 17 & 40 \\
+\texttt{prisma} & TypeScript & 300 & 3,901 & 18 & 109 \\
+\texttt{pytest} & Python & 1,232 & 262 & 96 & 253 \\
+\texttt{requests} & Python & 481 & 36 & 15 & 53 \\
+\texttt{sqlalchemy} & Python & 1,240 & 659 & 132 & 557 \\
+\texttt{vite} & TypeScript & 100 & 1,550 & 10 & 46 \\
+\texttt{vue} & TypeScript & 300 & 523 & 32 & 123 \\
+\midrule
+\textbf{Total (12 Repos)} & \textbf{3 Languages} & \textbf{7,417} & \textbf{--} & \textbf{435} & \textbf{1,602} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}

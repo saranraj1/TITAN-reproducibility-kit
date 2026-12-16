@@ -1,0 +1,299 @@
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\title{\textbf{Separating Candidate Generation and Ranking \\Under Temporal Drift in Software Change-Impact Retrieval}}
+
+\author{
+  \textbf{Saran Raj U} \\
+  Department of Artificial Intelligence and Data Science \\
+  Chettinad College of Engineering and Technology \\
+  Karur, Tamil Nadu, India \\
+  \texttt{saran17102005@gmail.com}
+}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Change-impact retrieval predicts which files in a repository will be edited alongside a modified file. Studies combining static dependency graphs with version-control co-change history often suffer from two confounds: random splits leak future commits into training matrices, and hybrid methods search larger candidate pools than single-channel baselines. We evaluate retrieval across 12 open-source Python, JavaScript, and TypeScript repositories under strict chronological isolation, covering 1,602 Protocol~A queries across 435 qualifying test commits and 13,908 queries across five chronological splits (Protocols A through E). We compare deterministic lexicographic fusion (TITAN Model~G and single-factor ablations) against four causal baselines trained strictly prior to the cutoff timestamp: Linear Learning-to-Rank (L1), pairwise XGBoost Learning-to-Rank (L2), Multiplex Personalized PageRank (L3), and static identifier TF-IDF cosine retrieval (L4). Evaluating both native pools and fixed shared candidate universes ($\mathcal{C}_G$ and $\mathcal{C}_{\text{all}}$) yields three findings. First, when every ranker scores the same broad pool $\mathcal{C}_{\text{all}}$, hybrid fusion (Model~G, MRR $0.4587$) still beats static retrieval (Model~A, $0.2165$, $p_{\text{Holm}} = 2.03 \times 10^{-99}$) and raw historical co-change (Model~B, $0.3923$, $p_{\text{Holm}} = 1.33 \times 10^{-20}$, positive in 11 of 12 repositories). Second, bulk-commit filtering ($M=20$) helps retrieval, whereas fixed 180-day recency decay hurts relative to undecayed bulk-filtered fusion (\texttt{C\_nodecay}, MRR $0.4768$ native and $0.4771$ on $\mathcal{C}_{\text{all}}$, $p_{\text{Holm}} = 0.0090$). Third, pruning candidates to TITAN's hybrid space $\mathcal{C}_G$ ($53.95$ files on average versus $811.56$ in $\mathcal{C}_{\text{all}}$) allows pairwise XGBoost (L2) to reach $0.5123$ MRR, beating Model~G in 10 of 12 repositories ($p_{\text{Holm}} = 1.23 \times 10^{-10}$), while unpruned $\mathcal{C}_{\text{all}}$ degrades L2 to $0.4498$. On queries without bulk-filtered commit history ($n=350$), static identifier TF-IDF reaches $0.4913$ MRR compared to $0.2868$ for Model~G.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+
+When engineers or automated coding tools edit a source file, missed collateral dependencies cause integration regressions and failed builds. Framing collateral file discovery as ranked retrieval over a repository snapshot connects software maintenance to non-stationary graph link prediction and multi-signal learning-to-rank. Most change-impact retrievers draw on two sources: static dependency graphs parsed from abstract syntax trees (ASTs), and co-change counts mined from version-control commits.
+
+Evaluating combinations of these signals is prone to two distortions. Random or k-fold cross-validation mixes past and future commits, letting models exploit co-changes that had not happened at query time. Candidate generation also differs across channels. A 2-hop static AST neighborhood stays small and misses dynamic imports or configuration links, while raw commit co-change spans hundreds of files touched in repository-wide reformats. Comparing a hybrid ranker over the union of both channels against single-channel baselines over their own subsets mixes recall-ceiling expansion with ranking accuracy. It also remains unclear when learned rankers outperform simple deterministic sorting under realistic, per-repository commit histories.
+
+We examine these questions on 12 open-source repositories using the TITAN retrieval framework under strict chronological freezing. Our experiments cover 1,602 primary Protocol~A queries and 13,908 queries across five chronological split protocols (A through E). The study makes four contributions:
+
+\begin{enumerate}
+    \item We separate candidate generation from ranking by evaluating all heuristic and learned rankers over identical candidate sets ($\mathcal{C}_G$ and $\mathcal{C}_{\text{all}} = \mathcal{C}_A \cup \mathcal{C}_{B,\text{raw}}$). Even on $\mathcal{C}_{\text{all}}$, Model~G gains $+0.0664$ MRR over Model~B ($p_{\text{perm},12} = 0.0273$, 11 of 12 repositories positive) and $+0.0698$ over Model~F ($p_{\text{perm},12} = 0.0005$, 12 of 12 positive).
+    \item We isolate bulk-commit filtering ($M=20$) and exponential recency decay ($\tau=180$ days) cleanly with \texttt{C\_nodecay} and \texttt{C\_nobulk}. Bulk filtering improves retrieval, while fixed 180-day decay lowers MRR relative to \texttt{C\_nodecay} ($0.4584$ vs.\ $0.4768$ native, $p_{\text{Holm}} = 0.0090$).
+    \item We benchmark strictly causal prequential rankers (Linear LTR, pairwise XGBoost, Multiplex Personalized PageRank, and static identifier TF-IDF) against lexicographic fusion. Combining TITAN's $\mathcal{C}_G$ candidate pruning with pairwise XGBoost achieves the highest overall MRR ($0.5123$, beating Model~G by $+0.0539$, $p_{\text{Holm}} = 1.23 \times 10^{-10}$), while evaluating on unpruned $\mathcal{C}_{\text{all}}$ drops XGBoost back to $0.4498$.
+    \item We reconcile an earlier 11-repository corpus omission by restoring \texttt{prisma} ($109$ Protocol~A queries), verify SHA-256 bit-exact determinism, and report multi-split consistency across Protocols A through E alongside failure diagnostics for negative outliers.
+\end{enumerate}
+
+\section{Related Work}
+\label{sec:related-work}
+
+Static change-impact analysis extracts call paths and module imports from source syntax \citep{bohnet2006impact,robillard2004topology,lehnert2011taxonomy}. In Python, JavaScript, and TypeScript, dynamic imports, path aliases, and reflection break purely syntactic graphs, and graph traversal leaves equidistant neighbors unranked. Logical coupling \citep{gall1998detection} and association-rule mining over commit histories \citep{zimmermann2005mining,canfora2005fine,hassan2009predicting} recover implicit couplings from developer behavior, though new files lack history and mass edits add false pairs.
+
+Combining structural and historical graphs resembles topic-sensitive graph diffusion \citep{haveliwala2002topicsensitive} and tabular Learning-to-Rank over graph features using linear models or gradient-boosted trees \citep{chen2016xgboost,pedregosa2011scikit}. \citet{falessi2017empirical} noted that empirical software engineering studies risk inflating metrics when chronological order is ignored or candidate universes vary across baselines. Our work enforces strict chronological freezing across feature extraction, hyperparameter tuning, and model training, and evaluates every ranker on shared candidate pools.
+
+\section{Research Questions}
+\label{sec:rqs}
+
+We organize our experiments around four questions:
+\begin{itemize}
+    \item \textbf{RQ1:} When all baselines rank the exact same candidate set, does hybrid static-evolutionary fusion still outperform pure static and pure historical baselines?
+    \item \textbf{RQ2:} What are the individual effects of bulk-commit filtering ($M=20$) and exponential recency decay ($\tau=180$d), and does inner-validation tuning of $(\tau, M)$ improve over fixed defaults?
+    \item \textbf{RQ3:} How do strictly causal learned rankers (Linear LTR, pairwise XGBoost), Multiplex PPR, and static TF-IDF compare with deterministic sorting inside $\mathcal{C}_G$ and across $\mathcal{C}_{\text{all}}$?
+    \item \textbf{RQ4:} How consistent are these patterns across five chronological splits (Protocols A through E), cold-start slices, and individual repositories?
+\end{itemize}
+
+\section{Methodology}
+\label{sec:approach}
+
+Figure~\ref{fig:architecture} shows the TITAN pipeline. At any chronological cutoff $T_{\text{cutoff}}$ (with corresponding commit SHA), the file inventory $V$, syntax-derived static graph $G_{\text{static}} = (V, E)$, lexical index, and training commits $\mathcal{C}_{\text{train}}$ are frozen. No test-era commit or file is visible to any model.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/F01_titan_architecture.png}
+\caption{TITAN pipeline combining frozen AST static dependency graphs with historical co-change matrices at $T_{\text{cutoff}}$.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Static, Historical, and Lexicographic Models}
+\label{sec:heuristics}
+
+For a repository snapshot at $T_{\text{cutoff}}$, Python files are parsed with the standard-library \texttt{ast} module and JavaScript/TypeScript files with a syntax-based import extractor. Shortest undirected path distance $d(f_q, f_j)$ defines the 2-hop static neighborhood:
+\begin{equation}
+\label{eq:cand_a}
+\mathcal{C}_A(q) = \{ f_j \in V \setminus \{f_q\} \mid d(f_q, f_j) \le 2 \}.
+\end{equation}
+In native execution, Model~A ranks $\mathcal{C}_A(q)$ by ascending $(d(f_q, f_j), \text{filename}(f_j))$ and backfills up to 50 files alphabetically from $V \setminus (\mathcal{C}_A(q) \cup \{f_q\})$.
+
+From training commits $c \in \mathcal{C}_{\text{train}}$ with timestamps $t_c \le T_{\text{cutoff}}$, co-change strength with bulk-commit cap $M \in \mathbb{N} \cup \{\infty\}$ and exponential half-life $\tau \in \mathbb{R}_{>0} \cup \{\infty\}$ is:
+\begin{equation}
+\label{eq:decayed_score}
+S_{qj}^{(M,\tau)} = \sum_{c \in \mathcal{C}_{\text{train}},\, 2 \le |c| \le M} \exp\!\Big(-\frac{\ln 2}{\tau \cdot 86400}(T_{\text{cutoff}} - t_c)\Big)\,\mathbb{I}(f_q \in c \land f_j \in c),
+\end{equation}
+where $\tau = \infty$ assigns weight $1$ and $M = \infty$ includes commits of any size. Let $C_{qj} = S_{qj}^{(\infty, \infty)}$ denote raw co-change and $S_{qj} = S_{qj}^{(20, 180)}$ denote TITAN's filtered decayed score. Four historical-only models rank files with positive score by $(-S_{qj}^{(M,\tau)}, \text{filename}(f_j))$: Model~B ($M=\infty, \tau=\infty$), Model~D ($M=\infty, \tau=180$), Model~E ($M=20, \tau=\infty$), and Model~F ($M=20, \tau=180$).
+
+Hybrid candidate spaces combine static and historical sets:
+\begin{equation}
+\label{eq:cand_spaces}
+\mathcal{C}_{\text{hist}}(q) = \{ f_j \in V \setminus \{f_q\} \mid S_{qj} > 0 \}, \quad
+\mathcal{C}_G(q) = \mathcal{C}_A(q) \cup \mathcal{C}_{\text{hist}}(q), \quad
+\mathcal{C}_{\text{all}}(q) = \mathcal{C}_A(q) \cup \{ f_j \in V \setminus \{f_q\} \mid C_{qj} > 0 \}.
+\end{equation}
+All lexicographic hybrid variants sort active candidates by:
+\begin{equation}
+\label{eq:ranking_key}
+\text{key}(f_j) = \big( -S_{qj}^{(M,\tau)},\;\; d(f_q, f_j),\;\; \text{filename}(f_j) \big).
+\end{equation}
+Varying $(M, \tau)$ produces Model~C $(\infty, \infty)$, \texttt{C\_nobulk} $(\infty, 180)$, \texttt{C\_nodecay} $(20, \infty)$, Model~G $(20, 180)$, and \texttt{G\_Tuned}. For \texttt{G\_Tuned}, we sweep $(M^*, \tau^*) \in \{5, 10, 20, 50, \infty\} \times \{30, 90, 180, 365, \infty\}$ on an inner chronological validation split (the latest 20\% of $\mathcal{C}_{\text{train}}$), checking $(20, 180)$ first and switching only if validation MRR improves by more than $10^{-6}$. Unlike an earlier confounded comparison between G and D (which dropped both bulk filtering and static distance at once), comparing G against \texttt{C\_nodecay} isolates recency decay cleanly, and comparing G against \texttt{C\_nobulk} isolates bulk filtering cleanly.
+
+\subsection{Fixed-Candidate Controlled Protocol}
+\label{sec:fixed-candidate}
+
+In native mode, Model~B searches $\mathcal{C}_{B,\text{raw}}$ (mean $809.56$ files) without static fallback, Model~A backfills alphabetically to 50 files, and Model~G searches $\mathcal{C}_G$ (mean $53.95$ files). To isolate ranking quality from candidate generation, our fixed-candidate protocol restricts every ranker to the exact same pool $\mathcal{P}(q) \in \{\mathcal{C}_G(q), \mathcal{C}_{\text{all}}(q)\}$ with identical lexicographic tie-breaking among zero-score files.
+
+\subsection{Causal Prequential ML and IR Baselines}
+\label{sec:ml-baselines}
+
+To compare TITAN against learned rankers without leaking future commits, we train all ML baselines strictly sequentially inside $\mathcal{C}_{\text{train}}$. After a 40\% warm-up prefix, up to 100 qualifying training commits emit query groups using only commits strictly prior to $t_c$ and static/TF-IDF snapshots frozen prior to the commit window (at the 40\% and 75\% marks of $\mathcal{C}_{\text{train}}$). For each training query, we sample up to 25 hard decoys from $\mathcal{C}_G$ ordered by $(-S_{qj}^{(20,180)}, d(f_q, f_j), \text{filename})$, up to 10 top raw bulk decoys outside $\mathcal{C}_G$, and 15 deterministic uniform background files. Sampling realistic $\mathcal{C}_G$ decoys avoids the distribution shift caused by alphabetical sampling, which otherwise induces spurious file-churn shortcuts. Each candidate pair has 15 causal features covering static distance, common neighbors, multi-scale co-change, Jaccard co-change, churn, degree, directory prefix similarity, TF-IDF cosine similarity, and Multiplex PPR (Appendix~\ref{app:features}).
+
+\begin{itemize}
+    \item \textbf{L1 (Linear LTR):} Standardized $L_2$-regularized Logistic Regression ($C=0.5$, balanced class weights) fit over prequential training pairs.
+    \item \textbf{L2 (XGBoost Ranker):} \texttt{XGBRanker} (\texttt{rank:pairwise} objective, 80 trees, max depth 3, learning rate $0.05$, minimum child weight $5$, $L_2$ regularization $5.0$) trained with query commit grouping.
+    \item \textbf{L3 (Multiplex PPR):} Personalized PageRank \citep{haveliwala2002topicsensitive} over $P = (1-\beta)P_{\text{static}} + \beta P_{\text{hist}}$, with $\alpha \in \{0.10, 0.15, 0.30\}$ and $\beta \in \{0.25, 0.50, 0.75\}$ tuned on the inner validation split of $\mathcal{C}_{\text{train}}$.
+    \item \textbf{L4 (Lexical TF-IDF):} Cosine similarity over sublinear $L_2$-normalized TF-IDF identifier vectors extracted from source text at $T_{\text{cutoff}}$, requiring no commit history.
+\end{itemize}
+
+In native mode, L1 and L2 rank $\mathcal{C}_G(q)$, while L3 and L4 rank all files in $V \setminus \{f_q\}$. In fixed-candidate mode, all four models rank $\mathcal{C}_G(q)$ and $\mathcal{C}_{\text{all}}(q)$.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Corpus Reconciliation.}
+The corpus spans 12 open-source repositories across Python, JavaScript, and TypeScript (Table~\ref{tab:corpus}). An earlier 11-repository release omitted \texttt{prisma} under the assumption that it had zero qualifying test commits. Auditing \texttt{bench/corpus/prisma} shows 300 commits, 3,901 source files at $T_{\text{cutoff}}$, and 18 qualifying Protocol~A test commits (109 queries), giving 1,602 Protocol~A queries across 12 repositories (and 1,493 on the 11-repository subset).
+
+\input{tables/table1_corpus.tex}
+
+\paragraph{Queries, Protocols, and Verification.}
+A test commit $c \in \mathcal{C}_{\text{test}}$ qualifies when $2 \le |c \cap V_{\text{cutoff}}| \le 25$, producing one query $q = (f_k, c)$ per modified file with ground truth $\mathcal{Y}_q = (c \cap V_{\text{cutoff}}) \setminus \{f_k\}$. Every split satisfies $\max t_{\text{train}} \le \min t_{\text{test}}$ (Figure~\ref{fig:temporal}): Protocol~A (80/20 split, $n=1,602$), Protocol~B (70/30, $n=2,323$), Protocol~C (90/10, $n=814$), Protocol~D (four rolling windows, $n=6,241$), and Protocol~E (recent 2 years, $n=2,928$; \texttt{prisma} has 0 splits in Protocol~E because all 300 of its commits fall within the 731-day boundary). We report MRR, P@1, P@5, R@5, and NDCG@5. Repeated independent runs on Protocol~A produce 0 SHA-256 mismatches, and the 11-repository heuristic subset matches the prior frozen baseline to six decimal places across Models A through G.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/F02_temporal_evaluation.png}
+\caption{Protocol~A chronological 80/20 split isolating training history from test evaluation.}
+\label{fig:temporal}
+\end{figure}
+
+\section{Empirical Results}
+\label{sec:results}
+
+\subsection{Primary Retrieval and Fixed-Candidate Isolation (RQ1)}
+\label{sec:rq1}
+
+Table~\ref{tab:native-results} reports native Protocol~A metrics across all 12 repositories ($n=1,602$), and Table~\ref{tab:fixed-candidate} compares rankers over fixed candidate sets $\mathcal{C}_G$ and $\mathcal{C}_{\text{all}}$ (illustrated in Figure~\ref{fig:native-vs-fixed}).
+
+\input{tables/table2_native_results.tex}
+
+\input{tables/table3_fixed_candidate.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/F06_native_vs_fixed_mrr.png}
+\caption{Protocol~A MRR across 12 repositories ($n=1,602$): native candidate universes versus fixed candidate pool $\mathcal{C}_{\text{all}}(q)$.}
+\label{fig:native-vs-fixed}
+\end{figure}
+
+Under native candidate pools, Model~G attains $0.4584$ MRR ($0.4577$ on the 11-repository subset), exceeding static Model~A ($0.2162$, $\Delta = +0.2423$) and raw historical Model~B ($0.3896$, $\Delta = +0.0688$). When every model ranks the exact same broad pool $\mathcal{C}_{\text{all}}$ (mean $811.56$ candidates, recall ceiling $0.9622$), Model~G scores $0.4587$ versus $0.3923$ for Model~B ($\Delta = +0.0664$, positive in 11 of 12 repositories) and $0.3889$ for Model~F ($\Delta = +0.0698$, positive in all 12 repositories). Over compact $\mathcal{C}_G$ (mean $53.95$ candidates, recall ceiling $0.6067$), Model~G also leads Model~A ($0.2325$) and Model~B ($0.4156$). Static distance tie-breaking therefore improves ranking even without candidate-set expansion.
+
+\subsection{Single-Factor Ablations and Validation Tuning (RQ2)}
+\label{sec:rq2}
+
+Isolating each control atop hybrid fusion shows opposite effects for bulk filtering and recency decay:
+\begin{itemize}
+    \item Removing bulk filtering (\texttt{C\_nobulk}) lowers native MRR from $0.4584$ to $0.4507$ ($\Delta = -0.0078$, $p_{\text{Holm}} = 0.0317$) and fixed $\mathcal{C}_{\text{all}}$ MRR from $0.4587$ to $0.4507$ ($p_{\text{Holm}} = 0.0200$).
+    \item Removing 180-day exponential decay while keeping bulk filtering (\texttt{C\_nodecay}) raises MRR from $0.4584$ to $0.4768$ native ($0.4771$ on $\mathcal{C}_{\text{all}}$), outperforming Model~G on P@1 ($0.3558$ vs.\ $0.3383$), R@5 ($0.3171$ vs.\ $0.3064$), and NDCG@5 ($0.3401$ vs.\ $0.3255$), with $p_{\text{Holm}} = 0.0090$ in both regimes. Even naive Model~C ($0.4610$) slightly exceeds Model~G.
+    \item Inner chronological tuning (\texttt{G\_Tuned}) raises MRR from $0.4584$ to $0.4637$. Optimal $(M^*, \tau^*)$ varies widely across projects (Table~\ref{tab:per-repo}): mature or large projects (\texttt{sqlalchemy}, \texttt{express}, \texttt{prisma}) select $\tau^* = \infty$, whereas \texttt{django}, \texttt{eslint}, \texttt{fastapi}, \texttt{vite}, and \texttt{vue} select $\tau^* = 30$ days.
+\end{itemize}
+
+\subsection{Candidate Pruning Synergy in Learned Rankers (RQ3)}
+\label{sec:rq3}
+
+Comparing causal ML/IR rankers across $\mathcal{C}_G$ and $\mathcal{C}_{\text{all}}$ reveals a two-stage synergy between TITAN's candidate filtering and learned pairwise tree ranking (Tables~\ref{tab:native-results} and~\ref{tab:fixed-candidate}):
+\begin{enumerate}
+    \item Within $\mathcal{C}_G$ (mean $53.95$ candidates), L2 (\texttt{XGBRanker}) achieves the highest overall MRR at \textbf{0.5123} (P@1 $0.3976$, R@5 $0.3483$, NDCG@5 $0.3755$), exceeding Model~G by $+0.0539$ MRR ($p_{\text{Holm}} = 1.23 \times 10^{-10}$, positive in 10 of 12 repositories) and \texttt{C\_nodecay} by $+0.0355$. Pairwise tree splits effectively combine structural proximity, multi-scale co-change, directory depth, and identifier TF-IDF once bulk noise is pruned.
+    \item Expanding the candidate pool 15-fold to unpruned $\mathcal{C}_{\text{all}}$ ($811.56$ candidates) degrades L2 from $0.5123$ to $0.4498$ and L1 from $0.4228$ to $0.3686$. Roughly 750 bulk-commit co-changes dilute learned decision boundaries, whereas deterministic \texttt{C\_nodecay} ($0.4771$) and lexical TF-IDF L4 ($0.4696$) resist bulk noise.
+    \item L1 (Linear LTR, $0.4228$ native) trails Model~G ($p_{\text{Holm}} = 0.0084$) because a single linear hyperplane cannot model conditional interactions between static cold starts and warm co-change, while L3 (Multiplex PPR, $0.4390$ native) loses precision through multi-hop diffusion ($p_{\text{Holm}} = 0.0017$).
+    \item L4 (Lexical TF-IDF) attains $0.4686$ MRR without commit history, peaking at $0.4759$ on $\mathcal{C}_G$ and $0.4696$ on $\mathcal{C}_{\text{all}}$ with the top NDCG@5 ($0.3536$ on $\mathcal{C}_G$).
+\end{enumerate}
+
+\subsection{Cold-Start Regimes, Multi-Split Consistency, and Failure Analysis (RQ4)}
+\label{sec:rq4}
+
+\paragraph{Warm vs.\ Cold-Start Regimes.}
+Table~\ref{tab:cold-start} and Figure~\ref{fig:cold-start} split Protocol~A queries by channel coverage. On warm-history queries ($|\mathcal{C}_{\text{hist}}| > 0$, $n=1,252$), L2 leads at $0.5304$ MRR, followed by Model~G ($0.5064$). When bulk-filtered history is empty ($|\mathcal{C}_{\text{hist}}| = 0$, $n=350$), Model~G falls back to static distance ($0.2868$), while L4 rises to $0.4913$ and L2 reaches $0.4478$. On the 6 queries with zero raw history ($|\mathcal{C}_{B,\text{raw}}| = 0$), L4 hits $0.8542$ and L2 hits $0.8056$. On static cold starts ($|\mathcal{C}_A| = 0$, $n=113$), Model~A fails ($0.0113$), Model~G recovers to $0.3603$, and L4 leads at $0.5688$.
+
+\input{tables/table6_cold_start.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\linewidth]{figures/F07_cold_start_regimes.png}
+\caption{MRR across warm-history ($n=1,252$), filtered historical cold-start ($n=350$), and static cold-start ($n=113$) slices.}
+\label{fig:cold-start}
+\end{figure}
+
+\paragraph{Consistency Across Protocols A through E.}
+Across all five chronological splits ($13,908$ total queries, Table~\ref{tab:protocols-robustness} and Figure~\ref{fig:protocols}), hybrid fusion beats both Model~A ($+0.1811$ to $+0.2534$) and Model~B ($+0.0624$ to $+0.0741$). Across Protocols A, B, C, and E, \texttt{C\_nodecay} equals or outperforms Model~G ($+0.0067$ to $+0.0184$) and stays within $0.0003$ on rolling Protocol~D ($0.4289$ vs.\ $0.4292$ for C, ahead of Model~G at $0.4118$). L4 stays high across Protocols A, B, C, and E ($0.4686$ to $0.4934$).
+
+\input{tables/table5_protocols_robustness.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/F09_protocol_robustness.png}
+\caption{Retrieval MRR across five chronological evaluation protocols on all 12 repositories.}
+\label{fig:protocols}
+\end{figure}
+
+\paragraph{Repository Heterogeneity and Failure Diagnostics.}
+Table~\ref{tab:per-repo} and Figure~\ref{fig:per-repo} report Protocol~A MRR per repository, explaining earlier negative outliers:
+\begin{itemize}
+    \item \textbf{\texttt{fastapi} ($n=32$):} With only 18 qualifying training commits, Model~G's fixed $(\tau=180, M=20)$ over-prunes historical pairs, dropping MRR from $0.5592$ (Model~B) to $0.3653$. Validation tuning (\texttt{G\_Tuned}) selects $(30, 50)$ and recovers to $0.5639$, beating Model~B.
+    \item \textbf{\texttt{eslint} ($n=72$):} Raw co-change is weak for test-era edits ($0.0735$), pulling Model~G ($0.3176$) slightly below Model~A ($0.3441$). By combining static features and identifier TF-IDF, L2 reaches $0.6362$, nearly doubling Model~G.
+    \item \textbf{\texttt{django} ($n=108$) and \texttt{vite} ($n=46$):} Large repositories with short commit histories (300 and 100 commits) suffer sparse co-change. Lexical TF-IDF (L4: $0.4938$ on \texttt{django}, $0.4939$ on \texttt{vite}) and L2 ($0.4705$ on \texttt{django}) outperform Model~G ($0.3442$ and $0.1994$).
+    \item \textbf{\texttt{prisma} ($n=109$):} Restored \texttt{prisma} favors Model~G ($0.4675$) over Models A ($0.4149$) and B ($0.3193$), while removing bulk/decay limits (\texttt{G\_Tuned}, $0.5661$), L2 ($0.6012$), and L4 ($0.6058$) deliver large further gains.
+\end{itemize}
+
+\input{tables/table7_per_repo.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/F08_per_repo_mrr.png}
+\caption{Per-repository Protocol~A MRR across all 12 evaluated open-source repositories.}
+\label{fig:per-repo}
+\end{figure}
+
+\section{Statistical Inference}
+\label{sec:inference}
+
+Table~\ref{tab:statistical-effects} lists paired Wilcoxon signed-rank tests \citep{wilcoxon1945individual} with Holm-Bonferroni adjustment \citep{holland1979holm}, query-level bootstrap 95\% CIs, repository-macro ($k=12$) exact paired permutation tests, and 10,000-sample cluster bootstrap intervals.
+
+\input{tables/table4_statistical_effects.tex}
+
+Both native and fixed-$\mathcal{C}_{\text{all}}$ results confirm statistically significant gains for Model~G over Model~A ($p_{\text{Holm}} \le 3.98 \times 10^{-99}$, $p_{\text{perm},12} = 0.0010$, 11 of 12 positive) and Model~B (fixed $\mathcal{C}_{\text{all}}$: $\Delta_q = +0.0664$, $p_{\text{Holm}} = 1.33 \times 10^{-20}$, $p_{\text{perm},12} = 0.0273$, 11 of 12 positive). Comparing Model~G against Model~F on $\mathcal{C}_{\text{all}}$ yields $\Delta_q = +0.0698$ ($p_{\text{Holm}} = 4.82 \times 10^{-55}$) with all 12 repositories positive ($p_{\text{perm},12} = 0.0005$). On the flip side, \texttt{G - C\_nodecay} is significantly negative ($\Delta_q = -0.0184$, $p_{\text{Holm}} = 0.0090$), and within $\mathcal{C}_G$ (native), L2 significantly beats Model~G ($\Delta_q = +0.0539$, $p_{\text{Holm}} = 1.23 \times 10^{-10}$, $p_{\text{perm},12} = 0.0117$, 10 of 12 positive). Leave-One-Repo-Out checks confirm that no single repository drives any headline comparison: $\Delta_q(G - B)$ stays in $[+0.0606, +0.1014]$ native and $[+0.0579, +0.0977]$ on $\mathcal{C}_{\text{all}}$, and $\Delta_q(\text{L2} - G)$ stays in $[+0.0414, +0.0672]$ across all 12 drop-one subsets.
+
+\section{Threats to Validity and Limitations}
+\label{sec:threats}
+
+Ground-truth labels come from co-modified files within commits ($2 \le |c| \le 25$), which occasionally bundle unrelated edits or omit changes finished in a follow-up commit. Internally, every static graph, TF-IDF vocabulary, co-change matrix, validation split, and prequential training example is isolated chronologically and verified deterministic. Our 12-repository sample covers Python, JavaScript, and TypeScript open-source projects; statically compiled languages (such as C++ or Rust) and corporate monorepos may exhibit different static-to-historical ratios. Finally, L4 relies on identifier TF-IDF rather than pretrained neural code encoders, and L1/L2 train separately per repository rather than pooling cross-project representations.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Evaluating software change-impact retrieval under strict chronological isolation and fixed candidate sets resolves two standing methodological confounds. Even on identical broad candidate pools ($\mathcal{C}_{\text{all}}$), static tie-breaking significantly improves historical co-change ranking across 11 to 12 of 12 repositories. Single-factor ablations establish that bulk filtering ($M=20$) helps retrieval while fixed 180-day decay hurts relative to \texttt{C\_nodecay} ($0.4768$ MRR). Most importantly, candidate pruning and learned ranking complement each other: restricting the search space to TITAN's hybrid pool $\mathcal{C}_G$ enables a causal pairwise XGBoost ranker to reach $0.5123$ MRR (beating Model~G in 10 of 12 repositories), whereas unpruned bulk candidates degrade learned rankers while leaving static identifier TF-IDF ($0.4696$) and \texttt{C\_nodecay} ($0.4771$) ahead.
+
+\section*{Broader Impact}
+Automated change-impact rankers guide developers and coding agents during maintenance and code review. Over-reliance on top-ranked candidates risks missing unindexed runtime or configuration dependencies, while unfiltered co-change lists create review fatigue. Reporting failure modes on cold-start slices and keeping evaluation strictly chronological lowers the risk of deploying overconfident maintenance tools.
+
+\section*{Reproducibility}
+All scripts, prequential ML baselines, statistical inference pipelines, and raw per-query JSON artifacts reside in \texttt{research/tmlr/} and \texttt{research/results/tmlr\_v1/}, backed by automated unit and temporal-isolation tests in \texttt{tests/test\_tmlr\_research.py}.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\section{Prequential Feature Specification}
+\label{app:features}
+
+Table~\ref{tab:features} summarizes the 15 causal features computed for each candidate $f_j \in V_{\text{cutoff}} \setminus \{f_q\}$ in L1 (Linear LTR) and L2 (XGBoost Ranker).
+
+\begin{table}[h]
+\caption{Causal feature set used for prequential Learning-to-Rank models L1 and L2.}
+\label{tab:features}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lll}
+\toprule
+\textbf{Group} & \textbf{Feature} & \textbf{Definition} \\
+\midrule
+Static Graph & \texttt{static\_inv\_dist} & $1 / (1 + d(f_q, f_j))$ if $d \le 2$, else $0$ \\
+ & \texttt{is\_1hop}, \texttt{is\_2hop} & Binary indicators for $d = 1$ and $d = 2$ \\
+ & \texttt{common\_static\_neighbors\_log} & $\log(1 + |\mathcal{N}_1(f_q) \cap \mathcal{N}_1(f_j)|)$ \\
+ & \texttt{cand\_static\_deg\_log} & $\log(1 + |\mathcal{N}_1(f_j)|)$ \\
+\midrule
+Evolutionary & \texttt{cochange\_raw\_log} & $\log(1 + C_{qj})$ (unfiltered, undecayed) \\
+ & \texttt{cochange\_d\{30,180,365\}\_log} & $\log(1 + S_{qj}^{(\infty, \tau)})$ for $\tau \in \{30, 180, 365\}$ days \\
+ & \texttt{cochange\_bulk20\_d180\_log} & $\log(1 + S_{qj}^{(20, 180)})$ \\
+ & \texttt{cochange\_jaccard} & $S_{qj}^{(20,180)} / \sqrt{(\text{deg}_{\text{hist}}(f_q)+1)(\text{deg}_{\text{hist}}(f_j)+1)}$ \\
+ & \texttt{cand\_churn\_log} & $\log(1 + \text{commit count of } f_j \text{ prior to } t_c)$ \\
+\midrule
+Lexical / Diffusion & \texttt{dir\_prefix\_sim} & Shared directory depth / max directory depth \\
+ & \texttt{tfidf\_cosine} & Cosine similarity of $L_2$-normalized identifier TF-IDF at snapshot \\
+ & \texttt{ppr\_multiplex} & Multiplex Personalized PageRank score ($\alpha=0.15, \beta=0.50$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

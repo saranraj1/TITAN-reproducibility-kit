@@ -1,0 +1,29 @@
+\begin{table}[t]
+\caption{Primary retrieval performance across all $12$ repositories under Protocol~A ($n = 1,602$ queries, native candidate regimes). Bold marks the highest score per metric; underline marks the second highest.}
+\label{tab:native-results}
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Model} & \textbf{MRR} & \textbf{P@1} & \textbf{P@5} & \textbf{R@5} & \textbf{NDCG@5} \\
+\midrule
+Model A (2-Hop Static) & 0.2162 & 0.0899 & 0.1015 & 0.1732 & 0.1480 \\
+Model B (Raw Co-Change) & 0.3896 & 0.2996 & 0.1549 & 0.2373 & 0.2704 \\
+Model D (Decay Only) & 0.3885 & 0.3065 & 0.1476 & 0.2323 & 0.2651 \\
+Model E (Bulk Filter Only) & 0.3859 & 0.3009 & 0.1504 & 0.2568 & 0.2780 \\
+Model F (Decay + Bulk) & 0.3794 & 0.2940 & 0.1487 & 0.2580 & 0.2755 \\
+\midrule
+Model C (Static + Raw Hist.) & 0.4610 & 0.3439 & 0.1819 & 0.2830 & 0.3173 \\
+Model C\textsubscript{nobulk} (Static + Decay) & 0.4507 & 0.3439 & 0.1709 & 0.2723 & 0.3054 \\
+Model C\textsubscript{nodecay} (Static + Bulk) & \underline{0.4768} & \underline{0.3558} & 0.1860 & 0.3171 & 0.3401 \\
+Model G (TITAN Lexicographic) & 0.4584 & 0.3383 & 0.1793 & 0.3064 & 0.3255 \\
+Model G\textsubscript{Tuned} (Val-Tuned) & 0.4637 & 0.3358 & 0.1914 & 0.3146 & 0.3328 \\
+\midrule
+L1: Linear LTR (Logistic) & 0.4228 & 0.3059 & 0.1749 & 0.2728 & 0.2962 \\
+L2: XGBoost Ranker (Pairwise) & \textbf{0.5123} & \textbf{0.3976} & \underline{0.1998} & \textbf{0.3483} & \textbf{0.3755} \\
+L3: Multiplex PPR & 0.4390 & 0.3096 & 0.1755 & 0.2969 & 0.3073 \\
+L4: Lexical TF-IDF & 0.4686 & 0.3408 & \textbf{0.2186} & \underline{0.3215} & \underline{0.3452} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}

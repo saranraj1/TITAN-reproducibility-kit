@@ -1,0 +1,18 @@
+\begin{table}[t]
+\caption{Cold-start regime analysis under Protocol~A ($n=1,602$ queries, MRR). Pairwise XGBoost (L2) leads both warm-history queries ($0.5304$) and overall ($0.5123$), while lexical TF-IDF (L4) leads historical ($0.4913$) and static ($0.5688$) cold-start regimes.}
+\label{tab:cold-start}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+\textbf{Query Regime} & \textbf{$n$} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{G} & \textbf{L1} & \textbf{L2} & \textbf{L3} & \textbf{L4} \\
+\midrule
+Warm History ($|\mathcal{C}_{\text{hist}}| > 0$) & 1252 & 0.1962 & 0.4703 & 0.4941 & 0.5064 & 0.4238 & 0.5304 & 0.4746 & 0.4623 \\
+Filtered Hist. Cold-Start ($|\mathcal{C}_{\text{hist}}| = 0$) & 350 & 0.2877 & 0.1010 & 0.3430 & 0.2868 & 0.4192 & 0.4478 & 0.3118 & 0.4913 \\
+True Zero-History ($|\mathcal{C}_{B,\text{raw}}| = 0$) & 6 & 0.7778 & 0.0000 & 0.7778 & 0.7778 & 0.7593 & 0.8056 & 0.7639 & 0.8542 \\
+Static Cold-Start ($|\mathcal{C}_A| = 0$) & 113 & 0.0113 & 0.4569 & 0.4569 & 0.3603 & 0.3502 & 0.3471 & 0.4047 & 0.5688 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}

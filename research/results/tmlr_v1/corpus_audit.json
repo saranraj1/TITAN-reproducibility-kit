@@ -1,0 +1,1424 @@
+{
+  "corpus_directories": [
+    "django",
+    "eslint",
+    "express",
+    "fastapi",
+    "flask",
+    "nest",
+    "nestjs",
+    "prisma",
+    "pytest",
+    "requests",
+    "sqlalchemy",
+    "vite",
+    "vue"
+  ],
+  "locked_repos": [
+    "requests",
+    "flask",
+    "django",
+    "nestjs",
+    "vite",
+    "fastapi",
+    "sqlalchemy",
+    "pytest",
+    "eslint",
+    "express",
+    "vue",
+    "prisma"
+  ],
+  "repositories": {
+    "django": {
+      "in_locked_repos": true,
+      "has_git": true,
+      "head_sha": "c9eb16a87e60c305fb3651459639f647cce498db",
+      "total_parsed_commits": 300,
+      "status": "ACTIVE",
+      "protocols": {
+        "A": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 28,
+          "total_query_instances": 108,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "21b3a4c4c528ca827adda14b6c4cf045afba6d4f",
+              "n_train_commits": 240,
+              "n_test_commits": 60,
+              "n_known_files_at_cutoff": 3038,
+              "n_qualifying_test_commits": 28,
+              "n_query_instances": 108
+            }
+          ]
+        },
+        "B": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 36,
+          "total_query_instances": 157,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "4106acd141b614ca708c3d932ec8795aae45f5e2",
+              "n_train_commits": 210,
+              "n_test_commits": 90,
+              "n_known_files_at_cutoff": 3035,
+              "n_qualifying_test_commits": 36,
+              "n_query_instances": 157
+            }
+          ]
+        },
+        "C": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 17,
+          "total_query_instances": 73,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "1c5927f04a853c79ac9b098eab92fb328ff9e4ad",
+              "n_train_commits": 270,
+              "n_test_commits": 30,
+              "n_known_files_at_cutoff": 3038,
+              "n_qualifying_test_commits": 17,
+              "n_query_instances": 73
+            }
+          ]
+        },
+        "D": {
+          "n_splits": 4,
+          "total_qualifying_test_commits": 92,
+          "total_query_instances": 341,
+          "splits": [
+            {
+              "split_index": 1,
+              "cutoff_sha": "032549216074d25628a9d63f44767fa1ed801286",
+              "n_train_commits": 60,
+              "n_test_commits": 60,
+              "n_known_files_at_cutoff": 3021,
+              "n_qualifying_test_commits": 26,
+              "n_query_instances": 95
+            },
+            {
+              "split_index": 2,
+              "cutoff_sha": "bc65586cfb69c0c0c399e40a22494501e0da2008",
+              "n_train_commits": 120,
+              "n_test_commits": 60,
+              "n_known_files_at_cutoff": 3033,
+              "n_qualifying_test_commits": 22,
+              "n_query_instances": 65
+            },
+            {
+              "split_index": 3,
+              "cutoff_sha": "e78991410b78391bc07a4b5010b273dfec814ff6",
+              "n_train_commits": 180,
+              "n_test_commits": 60,
+              "n_known_files_at_cutoff": 3035,
+              "n_qualifying_test_commits": 16,
+              "n_query_instances": 73
+            },
+            {
+              "split_index": 4,
+              "cutoff_sha": "21b3a4c4c528ca827adda14b6c4cf045afba6d4f",
+              "n_train_commits": 240,
+              "n_test_commits": 60,
+              "n_known_files_at_cutoff": 3038,
+              "n_qualifying_test_commits": 28,
+              "n_query_instances": 108
+            }
+          ]
+        },
+        "E": {
+          "n_splits": 0,
+          "total_qualifying_test_commits": 0,
+          "total_query_instances": 0,
+          "splits": []
+        }
+      }
+    },
+    "eslint": {
+      "in_locked_repos": true,
+      "has_git": true,
+      "head_sha": "585ef37516c0dc29ddb91ce2a2cdcc46fdbbd610",
+      "total_parsed_commits": 500,
+      "status": "ACTIVE",
+      "protocols": {
+        "A": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 21,
+          "total_query_instances": 72,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "e35b05f1961dcd691611bd68b6ff8a87072d6f76",
+              "n_train_commits": 400,
+              "n_test_commits": 100,
+              "n_known_files_at_cutoff": 1526,
+              "n_qualifying_test_commits": 21,
+              "n_query_instances": 72
+            }
+          ]
+        },
+        "B": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 42,
+          "total_query_instances": 115,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "6993fb3173da84999fc208507b93f523aa657448",
+              "n_train_commits": 350,
+              "n_test_commits": 150,
+              "n_known_files_at_cutoff": 1526,
+              "n_qualifying_test_commits": 42,
+              "n_query_instances": 115
+            }
+          ]
+        },
+        "C": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 9,
+          "total_query_instances": 29,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "e7d1e4373bf626f8da76d62ce024c28928bc99bc",
+              "n_train_commits": 450,
+              "n_test_commits": 50,
+              "n_known_files_at_cutoff": 1526,
+              "n_qualifying_test_commits": 9,
+              "n_query_instances": 29
+            }
+          ]
+        },
+        "D": {
+          "n_splits": 4,
+          "total_qualifying_test_commits": 96,
+          "total_query_instances": 328,
+          "splits": [
+            {
+              "split_index": 1,
+              "cutoff_sha": "6742f927ba6afb1bce6f64b9b072a1a11dbf53c4",
+              "n_train_commits": 100,
+              "n_test_commits": 100,
+              "n_known_files_at_cutoff": 1505,
+              "n_qualifying_test_commits": 20,
+              "n_query_instances": 82
+            },
+            {
+              "split_index": 2,
+              "cutoff_sha": "1f42bd7876ae4192cf7f7f4faf73b4ef3d2563cb",
+              "n_train_commits": 200,
+              "n_test_commits": 100,
+              "n_known_files_at_cutoff": 1505,
+              "n_qualifying_test_commits": 18,
+              "n_query_instances": 88
+            },
+            {
+              "split_index": 3,
+              "cutoff_sha": "327f91d36aa49f2a50ded931d841a16374fd875f",
+              "n_train_commits": 300,
+              "n_test_commits": 100,
+              "n_known_files_at_cutoff": 1521,
+              "n_qualifying_test_commits": 37,
+              "n_query_instances": 86
+            },
+            {
+              "split_index": 4,
+              "cutoff_sha": "e35b05f1961dcd691611bd68b6ff8a87072d6f76",
+              "n_train_commits": 400,
+              "n_test_commits": 100,
+              "n_known_files_at_cutoff": 1526,
+              "n_qualifying_test_commits": 21,
+              "n_query_instances": 72
+            }
+          ]
+        },
+        "E": {
+          "n_splits": 0,
+          "total_qualifying_test_commits": 0,
+          "total_query_instances": 0,
+          "splits": []
+        }
+      }
+    },
+    "express": {
+      "in_locked_repos": true,
+      "has_git": true,
+      "head_sha": "a3714473feb3d2908add734d340e7755fd85e0a3",
+      "total_parsed_commits": 1202,
+      "status": "ACTIVE",
+      "protocols": {
+        "A": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 35,
+          "total_query_instances": 129,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "7f9e5843b9690267cf87efe63b48d45425f9ebc3",
+              "n_train_commits": 961,
+              "n_test_commits": 241,
+              "n_known_files_at_cutoff": 152,
+              "n_qualifying_test_commits": 35,
+              "n_query_instances": 129
+            }
+          ]
+        },
+        "B": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 48,
+          "total_query_instances": 161,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "1df75763e315bd0582669238cd14baadec1d6db5",
+              "n_train_commits": 841,
+              "n_test_commits": 361,
+              "n_known_files_at_cutoff": 153,
+              "n_qualifying_test_commits": 48,
+              "n_query_instances": 161
+            }
+          ]
+        },
+        "C": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 14,
+          "total_query_instances": 46,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "4a2175dfc979606160e5f5a9ae05ff7a25d6c8f5",
+              "n_train_commits": 1081,
+              "n_test_commits": 121,
+              "n_known_files_at_cutoff": 142,
+              "n_qualifying_test_commits": 14,
+              "n_query_instances": 46
+            }
+          ]
+        },
+        "D": {
+          "n_splits": 4,
+          "total_qualifying_test_commits": 149,
+          "total_query_instances": 513,
+          "splits": [
+            {
+              "split_index": 1,
+              "cutoff_sha": "9ae08f932e11dcf53f938c8e6ef184cc2c5adf68",
+              "n_train_commits": 240,
+              "n_test_commits": 240,
+              "n_known_files_at_cutoff": 142,
+              "n_qualifying_test_commits": 39,
+              "n_query_instances": 117
+            },
+            {
+              "split_index": 2,
+              "cutoff_sha": "67168fe231445a82dc1e8dde6a93ee9441be28c1",
+              "n_train_commits": 480,
+              "n_test_commits": 240,
+              "n_known_files_at_cutoff": 148,
+              "n_qualifying_test_commits": 41,
+              "n_query_instances": 166
+            },
+            {
+              "split_index": 3,
+              "cutoff_sha": "2d519077ea6c7c52a16098c7cf6d8d667a863c7b",
+              "n_train_commits": 720,
+              "n_test_commits": 240,
+              "n_known_files_at_cutoff": 152,
+              "n_qualifying_test_commits": 34,
+              "n_query_instances": 101
+            },
+            {
+              "split_index": 4,
+              "cutoff_sha": "93cf646d5c3643b0d14563795eb45aba583b1568",
+              "n_train_commits": 960,
+              "n_test_commits": 242,
+              "n_known_files_at_cutoff": 152,
+              "n_qualifying_test_commits": 35,
+              "n_query_instances": 129
+            }
+          ]
+        },
+        "E": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 29,
+          "total_query_instances": 115,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "088856c3f82d5101d2831db8516e1ec991eb426a",
+              "n_train_commits": 985,
+              "n_test_commits": 217,
+              "n_known_files_at_cutoff": 142,
+              "n_qualifying_test_commits": 29,
+              "n_query_instances": 115
+            }
+          ]
+        }
+      }
+    },
+    "fastapi": {
+      "in_locked_repos": true,
+      "has_git": true,
+      "head_sha": "a9134f62683a7df133cd901b748169879e53dac4",
+      "total_parsed_commits": 500,
+      "status": "ACTIVE",
+      "protocols": {
+        "A": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 10,
+          "total_query_instances": 32,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "44e4eeaa782e0db7e4d8897d8548366c1ad52d39",
+              "n_train_commits": 400,
+              "n_test_commits": 100,
+              "n_known_files_at_cutoff": 1135,
+              "n_qualifying_test_commits": 10,
+              "n_query_instances": 32
+            }
+          ]
+        },
+        "B": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 14,
+          "total_query_instances": 41,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "4cb38a48098f0bce73cd6c7242cb6a4f81a5b4c2",
+              "n_train_commits": 350,
+              "n_test_commits": 150,
+              "n_known_files_at_cutoff": 1133,
+              "n_qualifying_test_commits": 14,
+              "n_query_instances": 41
+            }
+          ]
+        },
+        "C": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 3,
+          "total_query_instances": 14,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "6bceb84053eb2405e9c000aad30ea13367b5ee32",
+              "n_train_commits": 450,
+              "n_test_commits": 50,
+              "n_known_files_at_cutoff": 1140,
+              "n_qualifying_test_commits": 3,
+              "n_query_instances": 14
+            }
+          ]
+        },
+        "D": {
+          "n_splits": 4,
+          "total_qualifying_test_commits": 17,
+          "total_query_instances": 51,
+          "splits": [
+            {
+              "split_index": 1,
+              "cutoff_sha": "81c243f86dd226401392634ee56b345fe8ad1097",
+              "n_train_commits": 100,
+              "n_test_commits": 100,
+              "n_known_files_at_cutoff": 1124,
+              "n_qualifying_test_commits": 2,
+              "n_query_instances": 7
+            },
+            {
+              "split_index": 2,
+              "cutoff_sha": "2d0047087526d2af3eca4cee77d56539c52651d1",
+              "n_train_commits": 200,
+              "n_test_commits": 100,
+              "n_known_files_at_cutoff": 1125,
+              "n_qualifying_test_commits": 1,
+              "n_query_instances": 2
+            },
+            {
+              "split_index": 3,
+              "cutoff_sha": "cecd96d9c6c318e0df1c40cedbc2e953381ddfd3",
+              "n_train_commits": 300,
+              "n_test_commits": 100,
+              "n_known_files_at_cutoff": 1133,
+              "n_qualifying_test_commits": 4,
+              "n_query_instances": 10
+            },
+            {
+              "split_index": 4,
+              "cutoff_sha": "44e4eeaa782e0db7e4d8897d8548366c1ad52d39",
+              "n_train_commits": 400,
+              "n_test_commits": 100,
+              "n_known_files_at_cutoff": 1135,
+              "n_qualifying_test_commits": 10,
+              "n_query_instances": 32
+            }
+          ]
+        },
+        "E": {
+          "n_splits": 0,
+          "total_qualifying_test_commits": 0,
+          "total_query_instances": 0,
+          "splits": []
+        }
+      }
+    },
+    "flask": {
+      "in_locked_repos": true,
+      "has_git": true,
+      "head_sha": "6a2f545bfd8ed31e19066a299296917e034aca58",
+      "total_parsed_commits": 393,
+      "status": "ACTIVE",
+      "protocols": {
+        "A": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 21,
+          "total_query_instances": 80,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "41ec5760a2c55a099c3a1733fdd36fbb1258a02b",
+              "n_train_commits": 314,
+              "n_test_commits": 79,
+              "n_known_files_at_cutoff": 83,
+              "n_qualifying_test_commits": 21,
+              "n_query_instances": 80
+            }
+          ]
+        },
+        "B": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 29,
+          "total_query_instances": 103,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "9e831e915fa875423af0c0de8f53a3780055919e",
+              "n_train_commits": 275,
+              "n_test_commits": 118,
+              "n_known_files_at_cutoff": 82,
+              "n_qualifying_test_commits": 29,
+              "n_query_instances": 103
+            }
+          ]
+        },
+        "C": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 11,
+          "total_query_instances": 34,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "97bddc1f61a59522386d36ec37b2b220a01de262",
+              "n_train_commits": 353,
+              "n_test_commits": 40,
+              "n_known_files_at_cutoff": 83,
+              "n_qualifying_test_commits": 11,
+              "n_query_instances": 34
+            }
+          ]
+        },
+        "D": {
+          "n_splits": 4,
+          "total_qualifying_test_commits": 53,
+          "total_query_instances": 233,
+          "splits": [
+            {
+              "split_index": 1,
+              "cutoff_sha": "44ffe6c6d6c90a414de32db1b03d5978f8770271",
+              "n_train_commits": 78,
+              "n_test_commits": 78,
+              "n_known_files_at_cutoff": 80,
+              "n_qualifying_test_commits": 9,
+              "n_query_instances": 31
+            },
+            {
+              "split_index": 2,
+              "cutoff_sha": "0ec7f713d679ceed2c605e62ac5d38d579f29fa0",
+              "n_train_commits": 156,
+              "n_test_commits": 78,
+              "n_known_files_at_cutoff": 82,
+              "n_qualifying_test_commits": 11,
+              "n_query_instances": 84
+            },
+            {
+              "split_index": 3,
+              "cutoff_sha": "a363642a32880114c7944b1017f2f69bd4cc00eb",
+              "n_train_commits": 234,
+              "n_test_commits": 78,
+              "n_known_files_at_cutoff": 82,
+              "n_qualifying_test_commits": 11,
+              "n_query_instances": 36
+            },
+            {
+              "split_index": 4,
+              "cutoff_sha": "7d5d1874581209f66ad7bcdfb7f85b2b9a7ca471",
+              "n_train_commits": 312,
+              "n_test_commits": 81,
+              "n_known_files_at_cutoff": 83,
+              "n_qualifying_test_commits": 22,
+              "n_query_instances": 82
+            }
+          ]
+        },
+        "E": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 31,
+          "total_query_instances": 113,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "28d5a4d71824ff5823ae310e3fd014b48b33d583",
+              "n_train_commits": 252,
+              "n_test_commits": 141,
+              "n_known_files_at_cutoff": 82,
+              "n_qualifying_test_commits": 31,
+              "n_query_instances": 113
+            }
+          ]
+        }
+      }
+    },
+    "nest": {
+      "in_locked_repos": false,
+      "has_git": true,
+      "head_sha": "1abd395218c5cf5c017731e88dc796e40418a0e8",
+      "total_parsed_commits": 24,
+      "status": "NON_LOCKED",
+      "protocols": {
+        "A": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 0,
+          "total_query_instances": 0,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "b13a9779526267145a71765bcdaf3618c80d0a5e",
+              "n_train_commits": 19,
+              "n_test_commits": 5,
+              "n_known_files_at_cutoff": 0,
+              "n_qualifying_test_commits": 0,
+              "n_query_instances": 0
+            }
+          ]
+        },
+        "B": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 0,
+          "total_query_instances": 0,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "2f01496f3fc5e52e33bc9d08b3486f9828adf69a",
+              "n_train_commits": 16,
+              "n_test_commits": 8,
+              "n_known_files_at_cutoff": 0,
+              "n_qualifying_test_commits": 0,
+              "n_query_instances": 0
+            }
+          ]
+        },
+        "C": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 0,
+          "total_query_instances": 0,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "77cf52765c5b1690a9b13942a59329c70ac3487e",
+              "n_train_commits": 21,
+              "n_test_commits": 3,
+              "n_known_files_at_cutoff": 0,
+              "n_qualifying_test_commits": 0,
+              "n_query_instances": 0
+            }
+          ]
+        },
+        "D": {
+          "n_splits": 0,
+          "total_qualifying_test_commits": 0,
+          "total_query_instances": 0,
+          "splits": []
+        },
+        "E": {
+          "n_splits": 0,
+          "total_qualifying_test_commits": 0,
+          "total_query_instances": 0,
+          "splits": []
+        }
+      }
+    },
+    "nestjs": {
+      "in_locked_repos": true,
+      "has_git": true,
+      "head_sha": "1a8c273683db344c50f7aa883376fec934fa6b34",
+      "total_parsed_commits": 869,
+      "status": "ACTIVE",
+      "protocols": {
+        "A": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 17,
+          "total_query_instances": 40,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "7c15dfe9dff5470bfdd15024a252c8c9d9264d85",
+              "n_train_commits": 695,
+              "n_test_commits": 174,
+              "n_known_files_at_cutoff": 1724,
+              "n_qualifying_test_commits": 17,
+              "n_query_instances": 40
+            }
+          ]
+        },
+        "B": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 23,
+          "total_query_instances": 61,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "134f6ab4a77133001cb406a707b0f04ca4c91540",
+              "n_train_commits": 608,
+              "n_test_commits": 261,
+              "n_known_files_at_cutoff": 1718,
+              "n_qualifying_test_commits": 23,
+              "n_query_instances": 61
+            }
+          ]
+        },
+        "C": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 13,
+          "total_query_instances": 28,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "636aee846217136f11c0b5d6d4be164ae7c922f1",
+              "n_train_commits": 782,
+              "n_test_commits": 87,
+              "n_known_files_at_cutoff": 1727,
+              "n_qualifying_test_commits": 13,
+              "n_query_instances": 28
+            }
+          ]
+        },
+        "D": {
+          "n_splits": 4,
+          "total_qualifying_test_commits": 56,
+          "total_query_instances": 168,
+          "splits": [
+            {
+              "split_index": 1,
+              "cutoff_sha": "fa9baa8eb02c78980d37bb4041eea3147bb2cb8e",
+              "n_train_commits": 173,
+              "n_test_commits": 173,
+              "n_known_files_at_cutoff": 1708,
+              "n_qualifying_test_commits": 7,
+              "n_query_instances": 19
+            },
+            {
+              "split_index": 2,
+              "cutoff_sha": "d2e85c4d1e62dddd740f7d6364f9f5d02e95c13f",
+              "n_train_commits": 346,
+              "n_test_commits": 173,
+              "n_known_files_at_cutoff": 1708,
+              "n_qualifying_test_commits": 12,
+              "n_query_instances": 39
+            },
+            {
+              "split_index": 3,
+              "cutoff_sha": "ad8301128e43754193c82acebd09a771fe0f01bc",
+              "n_train_commits": 519,
+              "n_test_commits": 173,
+              "n_known_files_at_cutoff": 1714,
+              "n_qualifying_test_commits": 20,
+              "n_query_instances": 70
+            },
+            {
+              "split_index": 4,
+              "cutoff_sha": "5843d513521917c0bc57d5464f127b03e830bff9",
+              "n_train_commits": 692,
+              "n_test_commits": 177,
+              "n_known_files_at_cutoff": 1724,
+              "n_qualifying_test_commits": 17,
+              "n_query_instances": 40
+            }
+          ]
+        },
+        "E": {
+          "n_splits": 0,
+          "total_qualifying_test_commits": 0,
+          "total_query_instances": 0,
+          "splits": []
+        }
+      }
+    },
+    "prisma": {
+      "in_locked_repos": true,
+      "has_git": true,
+      "head_sha": "7e80e775fe54a21f36b7c34c64e4019c0ad608c7",
+      "total_parsed_commits": 300,
+      "status": "ACTIVE",
+      "protocols": {
+        "A": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 18,
+          "total_query_instances": 109,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "5707f47d44edcc79423a2f7f66f856c739755a89",
+              "n_train_commits": 240,
+              "n_test_commits": 60,
+              "n_known_files_at_cutoff": 3901,
+              "n_qualifying_test_commits": 18,
+              "n_query_instances": 109
+            }
+          ]
+        },
+        "B": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 22,
+          "total_query_instances": 186,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "ab6b60feaee3eaeeb2e6ca7986195e08d8f0c955",
+              "n_train_commits": 210,
+              "n_test_commits": 90,
+              "n_known_files_at_cutoff": 3543,
+              "n_qualifying_test_commits": 22,
+              "n_query_instances": 186
+            }
+          ]
+        },
+        "C": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 13,
+          "total_query_instances": 106,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "b4e713656fe53fa69c2b9033a3afdadfd6a9bbf5",
+              "n_train_commits": 270,
+              "n_test_commits": 30,
+              "n_known_files_at_cutoff": 4103,
+              "n_qualifying_test_commits": 13,
+              "n_query_instances": 106
+            }
+          ]
+        },
+        "D": {
+          "n_splits": 4,
+          "total_qualifying_test_commits": 87,
+          "total_query_instances": 724,
+          "splits": [
+            {
+              "split_index": 1,
+              "cutoff_sha": "f6240ca7160006ee55a5c485709b56b794692955",
+              "n_train_commits": 60,
+              "n_test_commits": 60,
+              "n_known_files_at_cutoff": 3118,
+              "n_qualifying_test_commits": 23,
+              "n_query_instances": 229
+            },
+            {
+              "split_index": 2,
+              "cutoff_sha": "fc1eb0f9f7c9304fa362c6c62767a842c8c29849",
+              "n_train_commits": 120,
+              "n_test_commits": 60,
+              "n_known_files_at_cutoff": 3396,
+              "n_qualifying_test_commits": 31,
+              "n_query_instances": 244
+            },
+            {
+              "split_index": 3,
+              "cutoff_sha": "98cf9c08bb4c06e67f1364c7237b460dcc4797c5",
+              "n_train_commits": 180,
+              "n_test_commits": 60,
+              "n_known_files_at_cutoff": 3560,
+              "n_qualifying_test_commits": 15,
+              "n_query_instances": 142
+            },
+            {
+              "split_index": 4,
+              "cutoff_sha": "5707f47d44edcc79423a2f7f66f856c739755a89",
+              "n_train_commits": 240,
+              "n_test_commits": 60,
+              "n_known_files_at_cutoff": 3901,
+              "n_qualifying_test_commits": 18,
+              "n_query_instances": 109
+            }
+          ]
+        },
+        "E": {
+          "n_splits": 0,
+          "total_qualifying_test_commits": 0,
+          "total_query_instances": 0,
+          "splits": []
+        }
+      }
+    },
+    "pytest": {
+      "in_locked_repos": true,
+      "has_git": true,
+      "head_sha": "ecade5a6c120732f94126c806c40bee12c98398a",
+      "total_parsed_commits": 1232,
+      "status": "ACTIVE",
+      "protocols": {
+        "A": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 96,
+          "total_query_instances": 253,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "b7c7172849009e021b43736e8c5dcbf3ee47f7f1",
+              "n_train_commits": 985,
+              "n_test_commits": 247,
+              "n_known_files_at_cutoff": 262,
+              "n_qualifying_test_commits": 96,
+              "n_query_instances": 253
+            }
+          ]
+        },
+        "B": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 127,
+          "total_query_instances": 360,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "9650b4c5b4d1cb129fe1d2f09ebc5c6cd7cb95d0",
+              "n_train_commits": 862,
+              "n_test_commits": 370,
+              "n_known_files_at_cutoff": 263,
+              "n_qualifying_test_commits": 127,
+              "n_query_instances": 360
+            }
+          ]
+        },
+        "C": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 51,
+          "total_query_instances": 151,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "9fa5673545edd15a2cd0068f87eb322c93948007",
+              "n_train_commits": 1108,
+              "n_test_commits": 124,
+              "n_known_files_at_cutoff": 270,
+              "n_qualifying_test_commits": 51,
+              "n_query_instances": 151
+            }
+          ]
+        },
+        "D": {
+          "n_splits": 4,
+          "total_qualifying_test_commits": 291,
+          "total_query_instances": 859,
+          "splits": [
+            {
+              "split_index": 1,
+              "cutoff_sha": "dcf9da92be44e5347fdb559c6717c031daae2b25",
+              "n_train_commits": 246,
+              "n_test_commits": 246,
+              "n_known_files_at_cutoff": 255,
+              "n_qualifying_test_commits": 69,
+              "n_query_instances": 195
+            },
+            {
+              "split_index": 2,
+              "cutoff_sha": "391324e13a6589f5d824d053240d4b9a4139a115",
+              "n_train_commits": 492,
+              "n_test_commits": 246,
+              "n_known_files_at_cutoff": 260,
+              "n_qualifying_test_commits": 71,
+              "n_query_instances": 234
+            },
+            {
+              "split_index": 3,
+              "cutoff_sha": "d6aa7eed390b99edccfa14f549a9ec97a54f5406",
+              "n_train_commits": 738,
+              "n_test_commits": 246,
+              "n_known_files_at_cutoff": 262,
+              "n_qualifying_test_commits": 55,
+              "n_query_instances": 177
+            },
+            {
+              "split_index": 4,
+              "cutoff_sha": "90465694d3501267decade1ac0be988999940957",
+              "n_train_commits": 984,
+              "n_test_commits": 248,
+              "n_known_files_at_cutoff": 262,
+              "n_qualifying_test_commits": 96,
+              "n_query_instances": 253
+            }
+          ]
+        },
+        "E": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 229,
+          "total_query_instances": 689,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "7ef189757eb0cc9a99b9dc79727f66f1e3c1d5c7",
+              "n_train_commits": 414,
+              "n_test_commits": 818,
+              "n_known_files_at_cutoff": 256,
+              "n_qualifying_test_commits": 229,
+              "n_query_instances": 689
+            }
+          ]
+        }
+      }
+    },
+    "requests": {
+      "in_locked_repos": true,
+      "has_git": true,
+      "head_sha": "1f6589ec3a1ee910f9a65cc3ceac60b26677bc0e",
+      "total_parsed_commits": 481,
+      "status": "ACTIVE",
+      "protocols": {
+        "A": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 15,
+          "total_query_instances": 53,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "8e398336f8cc82f44c7b549bfa803b99d7159c25",
+              "n_train_commits": 384,
+              "n_test_commits": 97,
+              "n_known_files_at_cutoff": 36,
+              "n_qualifying_test_commits": 15,
+              "n_query_instances": 53
+            }
+          ]
+        },
+        "B": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 17,
+          "total_query_instances": 70,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "9787d0c09c0d771b97cb5d333f71e988b43d9ffc",
+              "n_train_commits": 336,
+              "n_test_commits": 145,
+              "n_known_files_at_cutoff": 36,
+              "n_qualifying_test_commits": 17,
+              "n_query_instances": 70
+            }
+          ]
+        },
+        "C": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 10,
+          "total_query_instances": 43,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "9450dd51fb423c17f01325d5f23e62b0450696c6",
+              "n_train_commits": 432,
+              "n_test_commits": 49,
+              "n_known_files_at_cutoff": 36,
+              "n_qualifying_test_commits": 10,
+              "n_query_instances": 43
+            }
+          ]
+        },
+        "D": {
+          "n_splits": 4,
+          "total_qualifying_test_commits": 57,
+          "total_query_instances": 182,
+          "splits": [
+            {
+              "split_index": 1,
+              "cutoff_sha": "0514dea6fc5e6335b9dbef6f29d226469eaab202",
+              "n_train_commits": 96,
+              "n_test_commits": 96,
+              "n_known_files_at_cutoff": 35,
+              "n_qualifying_test_commits": 25,
+              "n_query_instances": 70
+            },
+            {
+              "split_index": 2,
+              "cutoff_sha": "e36f34597ca96c40dbb81d63a8fe9ac0860b8dc3",
+              "n_train_commits": 192,
+              "n_test_commits": 96,
+              "n_known_files_at_cutoff": 35,
+              "n_qualifying_test_commits": 9,
+              "n_query_instances": 25
+            },
+            {
+              "split_index": 3,
+              "cutoff_sha": "6106a63eb6c0fa490efa73d44388ac25b1b08af4",
+              "n_train_commits": 288,
+              "n_test_commits": 96,
+              "n_known_files_at_cutoff": 35,
+              "n_qualifying_test_commits": 8,
+              "n_query_instances": 34
+            },
+            {
+              "split_index": 4,
+              "cutoff_sha": "8e398336f8cc82f44c7b549bfa803b99d7159c25",
+              "n_train_commits": 384,
+              "n_test_commits": 97,
+              "n_known_files_at_cutoff": 36,
+              "n_qualifying_test_commits": 15,
+              "n_query_instances": 53
+            }
+          ]
+        },
+        "E": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 17,
+          "total_query_instances": 70,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "15e1f17bb6f3f978787dd23da0268388148bc3d5",
+              "n_train_commits": 326,
+              "n_test_commits": 155,
+              "n_known_files_at_cutoff": 36,
+              "n_qualifying_test_commits": 17,
+              "n_query_instances": 70
+            }
+          ]
+        }
+      }
+    },
+    "sqlalchemy": {
+      "in_locked_repos": true,
+      "has_git": true,
+      "head_sha": "5995834ee06fc5cae45f86992d778fd5357c08ee",
+      "total_parsed_commits": 1240,
+      "status": "ACTIVE",
+      "protocols": {
+        "A": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 132,
+          "total_query_instances": 557,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "f58ea194d5190859baef66c183fa0228f629830c",
+              "n_train_commits": 992,
+              "n_test_commits": 248,
+              "n_known_files_at_cutoff": 659,
+              "n_qualifying_test_commits": 132,
+              "n_query_instances": 557
+            }
+          ]
+        },
+        "B": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 179,
+          "total_query_instances": 865,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "ea78ff75bf4b43c417fe2ff4c37a8283f1de9ce5",
+              "n_train_commits": 868,
+              "n_test_commits": 372,
+              "n_known_files_at_cutoff": 646,
+              "n_qualifying_test_commits": 179,
+              "n_query_instances": 865
+            }
+          ]
+        },
+        "C": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 63,
+          "total_query_instances": 233,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "f1dfe10237d754ae25b9790c9a9e4d9defccb52b",
+              "n_train_commits": 1116,
+              "n_test_commits": 124,
+              "n_known_files_at_cutoff": 669,
+              "n_qualifying_test_commits": 63,
+              "n_query_instances": 233
+            }
+          ]
+        },
+        "D": {
+          "n_splits": 4,
+          "total_qualifying_test_commits": 500,
+          "total_query_instances": 2345,
+          "splits": [
+            {
+              "split_index": 1,
+              "cutoff_sha": "3fbbe8d67b8b193dcf715905392b1c8f33e68f35",
+              "n_train_commits": 248,
+              "n_test_commits": 248,
+              "n_known_files_at_cutoff": 688,
+              "n_qualifying_test_commits": 116,
+              "n_query_instances": 435
+            },
+            {
+              "split_index": 2,
+              "cutoff_sha": "ea4dcdd3e7a42b16ddeabc78b4f455e37ecdbe7c",
+              "n_train_commits": 496,
+              "n_test_commits": 248,
+              "n_known_files_at_cutoff": 698,
+              "n_qualifying_test_commits": 132,
+              "n_query_instances": 632
+            },
+            {
+              "split_index": 3,
+              "cutoff_sha": "2ab2a3ed2a0b2b596da31e61e84ca5ff42c1ddc7",
+              "n_train_commits": 744,
+              "n_test_commits": 248,
+              "n_known_files_at_cutoff": 636,
+              "n_qualifying_test_commits": 120,
+              "n_query_instances": 721
+            },
+            {
+              "split_index": 4,
+              "cutoff_sha": "f58ea194d5190859baef66c183fa0228f629830c",
+              "n_train_commits": 992,
+              "n_test_commits": 248,
+              "n_known_files_at_cutoff": 659,
+              "n_qualifying_test_commits": 132,
+              "n_query_instances": 557
+            }
+          ]
+        },
+        "E": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 399,
+          "total_query_instances": 1941,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "3ac034057ce621379fb8e0926b851a903d2c7e0b",
+              "n_train_commits": 440,
+              "n_test_commits": 800,
+              "n_known_files_at_cutoff": 698,
+              "n_qualifying_test_commits": 399,
+              "n_query_instances": 1941
+            }
+          ]
+        }
+      }
+    },
+    "vite": {
+      "in_locked_repos": true,
+      "has_git": true,
+      "head_sha": "6452703914bb44e4f428864f15dac7df8e31c9b9",
+      "total_parsed_commits": 100,
+      "status": "ACTIVE",
+      "protocols": {
+        "A": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 10,
+          "total_query_instances": 46,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "e72036eed2e28936ed824971b18aeaa3900857f6",
+              "n_train_commits": 80,
+              "n_test_commits": 20,
+              "n_known_files_at_cutoff": 1550,
+              "n_qualifying_test_commits": 10,
+              "n_query_instances": 46
+            }
+          ]
+        },
+        "B": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 12,
+          "total_query_instances": 58,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "7673c02e53343ae9356c1f496c1c1da2eb732ac1",
+              "n_train_commits": 70,
+              "n_test_commits": 30,
+              "n_known_files_at_cutoff": 1550,
+              "n_qualifying_test_commits": 12,
+              "n_query_instances": 58
+            }
+          ]
+        },
+        "C": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 3,
+          "total_query_instances": 8,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "15f03073c915d6ffb9a1fda447ef66b02bf5cde8",
+              "n_train_commits": 90,
+              "n_test_commits": 10,
+              "n_known_files_at_cutoff": 1550,
+              "n_qualifying_test_commits": 3,
+              "n_query_instances": 8
+            }
+          ]
+        },
+        "D": {
+          "n_splits": 4,
+          "total_qualifying_test_commits": 33,
+          "total_query_instances": 177,
+          "splits": [
+            {
+              "split_index": 1,
+              "cutoff_sha": "abb793e18c92592c21fbb8e1f3fc450b5839f04f",
+              "n_train_commits": 20,
+              "n_test_commits": 20,
+              "n_known_files_at_cutoff": 1525,
+              "n_qualifying_test_commits": 7,
+              "n_query_instances": 36
+            },
+            {
+              "split_index": 2,
+              "cutoff_sha": "95a3cdab83e1125b03d2e8dd942fb6b64209e5fa",
+              "n_train_commits": 40,
+              "n_test_commits": 20,
+              "n_known_files_at_cutoff": 1539,
+              "n_qualifying_test_commits": 7,
+              "n_query_instances": 32
+            },
+            {
+              "split_index": 3,
+              "cutoff_sha": "fa005d19af5d847931c6dbefc63841c137383e6c",
+              "n_train_commits": 60,
+              "n_test_commits": 20,
+              "n_known_files_at_cutoff": 1549,
+              "n_qualifying_test_commits": 9,
+              "n_query_instances": 63
+            },
+            {
+              "split_index": 4,
+              "cutoff_sha": "e72036eed2e28936ed824971b18aeaa3900857f6",
+              "n_train_commits": 80,
+              "n_test_commits": 20,
+              "n_known_files_at_cutoff": 1550,
+              "n_qualifying_test_commits": 10,
+              "n_query_instances": 46
+            }
+          ]
+        },
+        "E": {
+          "n_splits": 0,
+          "total_qualifying_test_commits": 0,
+          "total_query_instances": 0,
+          "splits": []
+        }
+      }
+    },
+    "vue": {
+      "in_locked_repos": true,
+      "has_git": true,
+      "head_sha": "f8975657d7451d8e4291406427e6a8ae5e50c8d5",
+      "total_parsed_commits": 300,
+      "status": "ACTIVE",
+      "protocols": {
+        "A": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 32,
+          "total_query_instances": 123,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "027da6b2810c4752131439d2645f3d931d07242f",
+              "n_train_commits": 240,
+              "n_test_commits": 60,
+              "n_known_files_at_cutoff": 523,
+              "n_qualifying_test_commits": 32,
+              "n_query_instances": 123
+            }
+          ]
+        },
+        "B": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 43,
+          "total_query_instances": 146,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "7f76378b0d178a29113ee07d67faa48b637944e8",
+              "n_train_commits": 210,
+              "n_test_commits": 90,
+              "n_known_files_at_cutoff": 522,
+              "n_qualifying_test_commits": 43,
+              "n_query_instances": 146
+            }
+          ]
+        },
+        "C": {
+          "n_splits": 1,
+          "total_qualifying_test_commits": 14,
+          "total_query_instances": 49,
+          "splits": [
+            {
+              "split_index": 0,
+              "cutoff_sha": "fa2885d8c48768d26f1666a01bd540ffe3b20f9b",
+              "n_train_commits": 270,
+              "n_test_commits": 30,
+              "n_known_files_at_cutoff": 524,
+              "n_qualifying_test_commits": 14,
+              "n_query_instances": 49
+            }
+          ]
+        },
+        "D": {
+          "n_splits": 4,
+          "total_qualifying_test_commits": 111,
+          "total_query_instances": 320,
+          "splits": [
+            {
+              "split_index": 1,
+              "cutoff_sha": "f1bcaebbe6d0695e8753ae5ba81eea7b2a0652fd",
+              "n_train_commits": 60,
+              "n_test_commits": 60,
+              "n_known_files_at_cutoff": 522,
+              "n_qualifying_test_commits": 35,
+              "n_query_instances": 90
+            },
+            {
+              "split_index": 2,
+              "cutoff_sha": "212be50a18fd6190aeb0181277f85a8639c8c770",
+              "n_train_commits": 120,
+              "n_test_commits": 60,
+              "n_known_files_at_cutoff": 522,
+              "n_qualifying_test_commits": 17,
+              "n_query_instances": 45
+            },
+            {
+              "split_index": 3,
+              "cutoff_sha": "bbdf86dcc6e3a8108c6313484ddfb52019b3e0e8",
+              "n_train_commits": 180,
+              "n_test_commits": 60,
+              "n_known_files_at_cutoff": 522,
+              "n_qualifying_test_commits": 27,
+              "n_query_instances": 62
+            },
+            {
+              "split_index": 4,
+              "cutoff_sha": "027da6b2810c4752131439d2645f3d931d07242f",
+              "n_train_commits": 240,
+              "n_test_commits": 60,
+              "n_known_files_at_cutoff": 523,
+              "n_qualifying_test_commits": 32,
+              "n_query_instances": 123
+            }
+          ]
+        },
+        "E": {
+          "n_splits": 0,
+          "total_qualifying_test_commits": 0,
+          "total_query_instances": 0,
+          "splits": []
+        }
+      }
+    }
+  }
+}
