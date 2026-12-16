@@ -80,9 +80,7 @@ def _canonical_bytes(path_str: str, payload: bytes) -> bytes:
     """Normalize text line endings to LF so hashes match across OSes and git checkouts."""
     if Path(path_str).suffix.lower() in BINARY_EXTENSIONS:
         return payload
-    return payload.replace(b"
-", b"
-")
+    return payload.replace(b"\r\n", b"\n")
 
 
 def verify_manifest(allow_missing: bool = False) -> tuple[int, int]:
