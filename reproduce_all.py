@@ -73,6 +73,18 @@ def _run_py(args: list[str], env_extra: dict[str, str] | None = None) -> None:
         raise RuntimeError(f"Step failed (exit {proc.returncode}): {' '.join(cmd)}")
 
 
+BINARY_EXTENSIONS = {".png", ".pdf"}
+
+
+def _canonical_bytes(path_str: str, payload: bytes) -> bytes:
+    """Normalize text line endings to LF so hashes match across OSes and git checkouts."""
+    if Path(path_str).suffix.lower() in BINARY_EXTENSIONS:
+        return payload
+    return payload.replace(b"
+", b"
+")
+
+
 def verify_manifest(allow_missing: bool = False) -> tuple[int, int]:
     """Verify SHA-256 checksums recorded in MANIFEST.sha256."""
     if not MANIFEST_PATH.exists():
@@ -90,7 +102,7 @@ def verify_manifest(allow_missing: bool = False) -> tuple[int, int]:
         if not target.exists():
             mismatches.append(f"MISSING: {rel_path}")
             continue
-        actual = hashlib.sha256(target.read_bytes()).hexdigest()
+        actual = hashlib.sha256(_canonical_bytes(rel_path, target.read_bytes())).hexdigest()
         checked += 1
         if actual != digest:
             mismatches.append(f"HASH MISMATCH: {rel_path}")
