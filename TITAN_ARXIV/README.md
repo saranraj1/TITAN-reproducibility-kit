@@ -6,6 +6,8 @@ This directory contains the self-contained arXiv preprint LaTeX source and compi
 - **Author:** Saran Raj U (`saran17102005@gmail.com`)
 - **Format:** Single-column 11pt `article`, `letterpaper`, 1.0-inch margins, `newtxtext`/`newtxmath`, `natbib` (`plainnat`).
 - **Source:** [main.tex](main.tex), [references.bib](references.bib), `figures/`, `tables/`.
+- **arXiv Source Upload Bundle:** `TITAN_ARXIV_SUBMISSION.zip` (`.tex`, `.bbl`, `references.bib`, `tables/`, and `figures/`, ready for arXiv upload).
+- **Reproducibility Kit:** [https://github.com/saranraj1/TITAN-reproducibility-kit](https://github.com/saranraj1/TITAN-reproducibility-kit)
 - **Compiled PDF:** `main.pdf` / `TITAN_arXiv.pdf`.
 
 ## Compilation
